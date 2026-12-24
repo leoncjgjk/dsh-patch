@@ -4,6 +4,25 @@
 
 远程仓库：https://github.com/leoncjgjk/dsh-patch
 
+## 请求体精简效果
+
+在保留核心编码能力的前提下，通过 `profile/web/cordis.patch.yml` 与 `skill-toggles` 移除了 CUA、subagent、schedule、plugin manager / 插件市场等非核心工具及对应提示词，并关闭了 `harness-dev-context`、`skill-office` 等非必要上下文。以本地抓取的样本请求对比：
+
+| 指标 | 原版 | 精简后 | 变化 |
+| --- | ---: | ---: | ---: |
+| 请求体大小 | 约 66.9 KB | 约 28.6 KB | 减少约 57% |
+| System prompt | 约 24.9 KB | 约 4.5 KB | 减少约 82% |
+| 工具数量 | 33 个 | 22 个 | 减少 11 个 |
+
+主要精简项：
+
+- 禁用 CUA 及其工具。
+- 通过 `skill-toggles` 隐藏 subagent、schedule 工具族，并 shadow 残留的 subagent runtime context。
+- 禁用 `plugin_manager` 与插件市场工具。
+- 关闭 `harness-dev-context`，精简 persona 与推荐类插件。
+
+> 不同会话的对话内容不同，实际请求体大小会有所浮动；上表为同一对比样本下的结果。
+
 ## 目录结构
 
 ```text
