@@ -4,6 +4,16 @@
 
 远程仓库：https://github.com/leoncjgjk/dsh-patch
 
+## 修改总览
+
+| 类别 | 修改内容 | 位置 |
+| --- | --- | --- |
+| 请求体精简 | 禁用 CUA、`harness-dev-context`、`skill-office`、推荐类插件、`plugin_manager`、插件市场工具和 `session-title-llm`；关闭 harness 身份声明并精简 persona；子智能体 `maxDepth: 0` | `profile/web/cordis.patch.yml` |
+| 工具与上下文裁剪 | 默认隐藏 subagent、schedule 工具族，并 shadow 残留的 subagent runtime context | `skill-toggles/` |
+| 长会话标题修复 | 用“头部少量消息 + 最近尾部消息”的窗口化输入替代 all-prompts，避免长会话标题生成超限失败 | `session-title-windowed/` |
+| 执行器补丁 | `dsh-pwsh-local` 和 `dsh-bash-local` 新增独立 `maxStderrBytes`（默认 16,000 字节），同步类型声明与文档；`postinstall` 自动应用 | `patches/`、`scripts/apply-patches.mjs` |
+| 部署与恢复 | 固定依赖版本、配置启动脚本与补丁钩子，保存当前 profile 快照，并保持 patch/脚本使用 LF 行尾 | `package.json`、`package-lock.json`、`profile/web/`、`.gitattributes` |
+
 ## 请求体精简效果
 
 在保留核心编码能力的前提下，通过 `profile/web/cordis.patch.yml` 与 `skill-toggles` 移除了 CUA、subagent、schedule、plugin manager / 插件市场等非核心工具及对应提示词，并关闭了 `harness-dev-context`、`skill-office` 等非必要上下文。以本地抓取的样本请求对比：
