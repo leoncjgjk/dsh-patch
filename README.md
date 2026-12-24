@@ -11,7 +11,7 @@
 ├─ package.json                 # DSH 部署依赖、启动脚本、postinstall 补丁钩子
 ├─ package-lock.json            # 锁定依赖版本
 ├─ start-dsh.cmd                # 使用 .runtime 内 Node 启动 DSH Web
-├─ .gitignore                   # 忽略 node_modules/.runtime 等大目录
+├─ .gitignore                   # 忽略 node_modules 和 .runtime
 ├─ .gitattributes               # 保证 patch 和脚本保持 LF 行尾
 ├─ patches/
 │  ├─ dsh-pwsh-local+0.4.0-alpha.1.patch
@@ -24,11 +24,10 @@
 └─ session-title-windowed/      # 本地插件：长会话窗口化标题生成
 ```
 
-以下内容不纳入 Git，需在本地重新生成或自行备份：
+以下内容不纳入 Git：
 
 - `node_modules/`：由 `npm install` 生成，补丁在其中应用
 - `.runtime/`：本地 Node 与 LibreOffice 运行时
-- `.workbuddy-ai/`、`*.log`、`*.bak`、`*.bak-*`
 
 ## 补丁使用
 

@@ -1,6 +1,2 @@
 node_modules/
 .runtime/
-.workbuddy-ai/
-*.log
-*.bak
-*.bak-*
