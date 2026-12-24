@@ -1,8 +1,8 @@
-# dsh-local
+# dsh-patch
 
 本仓库是本地 DeepSeek Harness（DSH）部署的配置、本地插件和 `node_modules` 补丁备份，用于在 DSH 安装或升级后恢复本地定制。
 
-远程仓库：https://github.com/leoncjgjk/dsh-local
+远程仓库：https://github.com/leoncjgjk/dsh-patch
 
 ## 目录结构
 
@@ -220,7 +220,7 @@ npm run web
 
 ```bash
 git remote -v
-# origin  https://github.com/leoncjgjk/dsh-local.git
+# origin  https://github.com/leoncjgjk/dsh-patch.git
 ```
 
 日常修改后提交并推送：
