@@ -1,0 +1,52 @@
+--- a/node_modules/@deepseek-ai/dsh/docs/config-catalog.md
++++ b/node_modules/@deepseek-ai/dsh/docs/config-catalog.md
+@@ -514,8 +514,10 @@
+   timeoutMs: Volatile<number>
+   /** Upper bound for per-call timeout overrides. */
+   maxTimeoutMs: Volatile<number>
+-  /** Per-stream in-memory output cap; overflow spills to a temp file. */
++  /** In-memory stdout cap; overflow spills to a temp file. */
+   maxOutputBytes: Volatile<number>
++  /** In-memory stderr cap; overflow spills to a temp file. */
++  maxStderrBytes: Volatile<number>
+   /** Per-stream spill-file cap; larger streams retain only their in-memory tail. */
+   maxSpillBytes: Volatile<number>
+   /** Grace period for kill escalation and inherited pipes; at most `MAX_TIMER_DELAY_MS`. */
+@@ -4165,8 +4167,10 @@
+   timeoutMs: Volatile<number>
+   /** Upper bound for per-call timeout overrides. */
+   maxTimeoutMs: Volatile<number>
+-  /** Per-stream in-memory output cap; overflow spills to a temp file. */
++  /** In-memory stdout cap; overflow spills to a temp file. */
+   maxOutputBytes: Volatile<number>
++  /** In-memory stderr cap; overflow spills to a temp file. */
++  maxStderrBytes: Volatile<number>
+   /** Per-stream spill-file cap; larger streams retain only their in-memory tail. */
+   maxSpillBytes: Volatile<number>
+   /** Grace period for kill escalation and inherited pipes; at most `MAX_TIMER_DELAY_MS`. */
+--- a/node_modules/@deepseek-ai/dsh/docs/config-catalog.zh.md
++++ b/node_modules/@deepseek-ai/dsh/docs/config-catalog.zh.md
+@@ -516,8 +516,10 @@
+   timeoutMs: Volatile<number>
+   /** Upper bound for per-call timeout overrides. */
+   maxTimeoutMs: Volatile<number>
+-  /** Per-stream in-memory output cap; overflow spills to a temp file. */
++  /** In-memory stdout cap; overflow spills to a temp file. */
+   maxOutputBytes: Volatile<number>
++  /** In-memory stderr cap; overflow spills to a temp file. */
++  maxStderrBytes: Volatile<number>
+   /** Per-stream spill-file cap; larger streams retain only their in-memory tail. */
+   maxSpillBytes: Volatile<number>
+   /** Grace period for kill escalation and inherited pipes; at most `MAX_TIMER_DELAY_MS`. */
+@@ -4167,8 +4169,10 @@
+   timeoutMs: Volatile<number>
+   /** Upper bound for per-call timeout overrides. */
+   maxTimeoutMs: Volatile<number>
+-  /** Per-stream in-memory output cap; overflow spills to a temp file. */
++  /** In-memory stdout cap; overflow spills to a temp file. */
+   maxOutputBytes: Volatile<number>
++  /** In-memory stderr cap; overflow spills to a temp file. */
++  maxStderrBytes: Volatile<number>
+   /** Per-stream spill-file cap; larger streams retain only their in-memory tail. */
+   maxSpillBytes: Volatile<number>
+   /** Grace period for kill escalation and inherited pipes; at most `MAX_TIMER_DELAY_MS`. */

@@ -1,0 +1,12 @@
+{
+  "meta": {
+    "title": "窗口化会话标题",
+    "description": "长会话中标题持续更新：发给辅助模型的是开头加最近的用户消息，按字节上限滑窗截断，超限不再整轮失败。",
+    "detail": "docs/DETAIL.md"
+  },
+  "sessionTitleWindowed": {
+    "title": "窗口化会话标题",
+    "description": "长会话的标题滑窗与辅助请求限额。",
+    "save": "保存"
+  }
+}

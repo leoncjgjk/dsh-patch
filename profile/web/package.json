@@ -1,0 +1,18 @@
+{
+  "name": "dsh-profile-web",
+  "private": true,
+  "dependencies": {
+    "@local/session-title-windowed": "link:C:/AISoftware/dsh/session-title-windowed",
+    "@local/skill-toggles": "link:C:/AISoftware/dsh/skill-toggles"
+  },
+  "dsh": {
+    "profile": {
+      "bundles": [
+        "@deepseek-ai/dsh-base",
+        "@deepseek-ai/dsh-web-app",
+        "@local/skill-toggles",
+        "@local/session-title-windowed"
+      ]
+    }
+  }
+}

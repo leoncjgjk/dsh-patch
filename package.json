@@ -1,0 +1,22 @@
+{
+  "name": "dsh-deployment",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local deployment of DeepSeek Harness (dsh)",
+  "type": "module",
+  "scripts": {
+    "apply-patches": "node scripts/apply-patches.mjs",
+    "postinstall": "node scripts/apply-patches.mjs",
+    "web": "dsh web --no-open",
+    "start": "dsh web"
+  },
+  "dependencies": {
+    "@deepseek-ai/dsh": "0.4.0-alpha.1",
+    "@deepseek-ai/dsh-cua-windows": "0.4.0-alpha.1",
+    "@deepseek-ai/libreoffice-kit-win32-x64": "file:.runtime/pkg/libreoffice-kit-win32-x64-0.2.4.tgz",
+    "@img/sharp-win32-x64": "0.35.5",
+    "@koromix/koffi-win32-x64": "3.1.1",
+    "@vscode/ripgrep-win32-x64": "1.18.0",
+    "node-addon-require-builtin-win32-x64-msvc": "0.1.10"
+  }
+}

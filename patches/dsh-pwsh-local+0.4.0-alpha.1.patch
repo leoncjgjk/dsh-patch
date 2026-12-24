@@ -1,0 +1,139 @@
+--- a/node_modules/@deepseek-ai/dsh-pwsh-local/src/index.ts
++++ b/node_modules/@deepseek-ai/dsh-pwsh-local/src/index.ts
+@@ -46,6 +46,9 @@
+ /** Default per-stream spill cap (the `maxSpillBytes` config). */
+ const DEFAULT_MAX_SPILL_BYTES = 64 * 1024 * 1024
+ 
++/** Default in-memory stderr cap (the `maxStderrBytes` config). */
++const DEFAULT_MAX_STDERR_BYTES = 16_000
++
+ /** Validated plugin configuration with live command budgets. */
+ export interface Config {
+   /** Default working directory for commands (default: process.cwd()). */
+@@ -54,8 +57,10 @@
+   timeoutMs: Volatile<number>
+   /** Upper bound for per-call timeout overrides. */
+   maxTimeoutMs: Volatile<number>
+-  /** Per-stream in-memory output cap; overflow spills to a temp file. */
++  /** In-memory stdout cap; overflow spills to a temp file. */
+   maxOutputBytes: Volatile<number>
++  /** In-memory stderr cap; overflow spills to a temp file. */
++  maxStderrBytes: Volatile<number>
+   /** Per-stream spill-file cap; larger streams retain only their in-memory tail. */
+   maxSpillBytes: Volatile<number>
+   /** Grace period for kill escalation and inherited pipes; at most `MAX_TIMER_DELAY_MS`. */
+@@ -100,6 +105,7 @@
+   assertPositiveFinite('timeoutMs', config.timeoutMs.get())
+   assertPositiveFinite('maxTimeoutMs', config.maxTimeoutMs.get())
+   assertPositiveFinite('maxOutputBytes', config.maxOutputBytes.get())
++  assertPositiveFinite('maxStderrBytes', config.maxStderrBytes.get())
+   assertPositiveFinite('maxSpillBytes', config.maxSpillBytes.get())
+   assertPositiveFinite('graceMs', config.graceMs.get())
+   if (config.graceMs.get() > MAX_TIMER_DELAY_MS) {
+@@ -120,6 +126,7 @@
+     timeoutMs: z.number().default(120_000).volatile(),
+     maxTimeoutMs: z.number().default(600_000).volatile(),
+     maxOutputBytes: z.number().default(64_000).volatile(),
++    maxStderrBytes: z.number().default(DEFAULT_MAX_STDERR_BYTES).volatile(),
+     maxSpillBytes: z.number().default(DEFAULT_MAX_SPILL_BYTES).volatile(),
+     graceMs: z.number().default(DEFAULT_GRACE_MS).volatile(),
+     pwshPath: z.string().volatile(),
+@@ -206,7 +213,7 @@
+       stdio: {
+         stdin: spec.stdin !== undefined ? { data: spec.stdin } : 'ignore',
+         stdout: collect(stdoutMaxBytes),
+-        stderr: collect(this.config.maxOutputBytes.get()),
++        stderr: collect(this.config.maxStderrBytes.get()),
+       },
+       graceMs: this.config.graceMs.get(),
+       signal,
+--- a/node_modules/@deepseek-ai/dsh-pwsh-local/lib/index.js
++++ b/node_modules/@deepseek-ai/dsh-pwsh-local/lib/index.js
+@@ -94,6 +94,8 @@
+ const DEFAULT_GRACE_MS = 3e3;
+ /** Default per-stream spill cap (the `maxSpillBytes` config). */
+ const DEFAULT_MAX_SPILL_BYTES = 64 * 1024 * 1024;
++/** Default in-memory stderr cap (the `maxStderrBytes` config). */
++const DEFAULT_MAX_STDERR_BYTES = 16e3;
+ /** Project a settled collect-mode reader into the final CollectedOutput shape. */
+ function finalOutput(reader) {
+ 	const read = reader.readFrom(0);
+@@ -117,6 +119,7 @@
+ 	assertPositiveFinite("timeoutMs", config.timeoutMs.get());
+ 	assertPositiveFinite("maxTimeoutMs", config.maxTimeoutMs.get());
+ 	assertPositiveFinite("maxOutputBytes", config.maxOutputBytes.get());
++	assertPositiveFinite("maxStderrBytes", config.maxStderrBytes.get());
+ 	assertPositiveFinite("maxSpillBytes", config.maxSpillBytes.get());
+ 	assertPositiveFinite("graceMs", config.graceMs.get());
+ 	if (config.graceMs.get() > MAX_TIMER_DELAY_MS) throw new Error(`pwsh-local: graceMs must be no greater than ${MAX_TIMER_DELAY_MS}`);
+@@ -134,6 +137,7 @@
+ 		timeoutMs: z.number().default(12e4).volatile(),
+ 		maxTimeoutMs: z.number().default(6e5).volatile(),
+ 		maxOutputBytes: z.number().default(64e3).volatile(),
++		maxStderrBytes: z.number().default(DEFAULT_MAX_STDERR_BYTES).volatile(),
+ 		maxSpillBytes: z.number().default(DEFAULT_MAX_SPILL_BYTES).volatile(),
+ 		graceMs: z.number().default(DEFAULT_GRACE_MS).volatile(),
+ 		pwshPath: z.string().volatile()
+@@ -215,7 +219,7 @@
+ 			stdio: {
+ 				stdin: spec.stdin !== void 0 ? { data: spec.stdin } : "ignore",
+ 				stdout: collect(stdoutMaxBytes),
+-				stderr: collect(this.config.maxOutputBytes.get())
++				stderr: collect(this.config.maxStderrBytes.get())
+ 			},
+ 			graceMs: this.config.graceMs.get(),
+ 			signal,
+--- a/node_modules/@deepseek-ai/dsh-pwsh-local/lib/types/index.d.ts
++++ b/node_modules/@deepseek-ai/dsh-pwsh-local/lib/types/index.d.ts
+@@ -36,8 +36,10 @@
+     timeoutMs: Volatile<number>;
+     /** Upper bound for per-call timeout overrides. */
+     maxTimeoutMs: Volatile<number>;
+-    /** Per-stream in-memory output cap; overflow spills to a temp file. */
++    /** In-memory stdout cap; overflow spills to a temp file. */
+     maxOutputBytes: Volatile<number>;
++    /** In-memory stderr cap; overflow spills to a temp file. */
++    maxStderrBytes: Volatile<number>;
+     /** Per-stream spill-file cap; larger streams retain only their in-memory tail. */
+     maxSpillBytes: Volatile<number>;
+     /** Grace period for kill escalation and inherited pipes; at most `MAX_TIMER_DELAY_MS`. */
+@@ -72,6 +74,7 @@
+         timeoutMs: z<number, number, "volatile-defined">;
+         maxTimeoutMs: z<number, number, "volatile-defined">;
+         maxOutputBytes: z<number, number, "volatile-defined">;
++        maxStderrBytes: z<number, number, "volatile-defined">;
+         maxSpillBytes: z<number, number, "volatile-defined">;
+         graceMs: z<number, number, "volatile-defined">;
+         pwshPath: z<string, string, "volatile">;
+@@ -80,6 +83,7 @@
+         timeoutMs: z<number, number, "volatile-defined">;
+         maxTimeoutMs: z<number, number, "volatile-defined">;
+         maxOutputBytes: z<number, number, "volatile-defined">;
++        maxStderrBytes: z<number, number, "volatile-defined">;
+         maxSpillBytes: z<number, number, "volatile-defined">;
+         graceMs: z<number, number, "volatile-defined">;
+         pwshPath: z<string, string, "volatile">;
+--- a/node_modules/@deepseek-ai/dsh-pwsh-local/README.md
++++ b/node_modules/@deepseek-ai/dsh-pwsh-local/README.md
+@@ -48,7 +48,8 @@
+ | `cwd` | `process.cwd()` | Default working directory for commands |
+ | `timeoutMs` | `120,000` | Default foreground timeout, in milliseconds |
+ | `maxTimeoutMs` | `600,000` | Cap for per-call timeout overrides |
+-| `maxOutputBytes` | `64,000` | Per-stream in-memory output cap; overflow spills to a temp file |
++| `maxOutputBytes` | `64,000` | In-memory stdout cap; overflow spills to a temp file |
++| `maxStderrBytes` | `16,000` | In-memory stderr cap; overflow spills to a temp file |
+ | `maxSpillBytes` | `67,108,864` | Per-stream full-output spill cap |
+ | `graceMs` | `3,000` | Grace period for kill escalation and post-exit pipe draining |
+ | `pwshPath` | resolved | Explicit pwsh executable; else well-known locations, then PATH |
+--- a/node_modules/@deepseek-ai/dsh-pwsh-local/README.zh.md
++++ b/node_modules/@deepseek-ai/dsh-pwsh-local/README.zh.md
+@@ -48,7 +48,8 @@
+ | `cwd` | `process.cwd()` | 命令的默认工作目录 |
+ | `timeoutMs` | `120,000` | 默认前台超时，单位为毫秒 |
+ | `maxTimeoutMs` | `600,000` | 每次调用超时覆盖值的上限 |
+-| `maxOutputBytes` | `64,000` | 每流内存输出上限；溢出后 spill 到临时文件 |
++| `maxOutputBytes` | `64,000` | stdout 内存输出上限；溢出后 spill 到临时文件 |
++| `maxStderrBytes` | `16,000` | stderr 内存输出上限；溢出后 spill 到临时文件 |
+ | `maxSpillBytes` | `67,108,864` | 每流完整输出的 spill 上限 |
+ | `graceMs` | `3,000` | 终止升级与退出后管道排空的宽限时间 |
+ | `pwshPath` | 自动解析 | 显式 pwsh 可执行文件；否则依次探测常见位置，再查 PATH |

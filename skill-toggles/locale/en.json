@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Skill toggles",
+    "description": "Switches for the office skill, the recommendation skills, and the subagent/schedule tool groups.",
+    "detail": "docs/DETAIL.md"
+  }
+}

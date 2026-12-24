@@ -1,0 +1,12 @@
+{
+  "meta": {
+    "title": "Windowed session titles",
+    "description": "Keeps session titles current in long sessions by sending the auxiliary model the first messages plus the recent ones, capped by bytes instead of failing.",
+    "detail": "docs/DETAIL.md"
+  },
+  "sessionTitleWindowed": {
+    "title": "Windowed session titles",
+    "description": "Title window and auxiliary request limits for long sessions.",
+    "save": "Save"
+  }
+}

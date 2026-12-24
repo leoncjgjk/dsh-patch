@@ -1,0 +1,12 @@
+- id: optional-session-title-all-prompts
+  disabled: true
+- insert:
+    - id: session-title-windowed
+      name: '@local/session-title-windowed'
+      config:
+        targetWords: 5
+        targetCjkCharacters: 10
+        headMessages: 2
+        maxInputBytes: 16384
+        maxOutputTokens: 64
+        timeoutMs: 60000

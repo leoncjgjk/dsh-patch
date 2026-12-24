@@ -1,0 +1,16 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: false
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    dependencies:
+      '@local/session-title-windowed':
+        specifier: link:C:/AISoftware/dsh/session-title-windowed
+        version: link:../../../../../AISoftware/dsh/session-title-windowed
+      '@local/skill-toggles':
+        specifier: link:C:/AISoftware/dsh/skill-toggles
+        version: link:../../../../../AISoftware/dsh/skill-toggles
